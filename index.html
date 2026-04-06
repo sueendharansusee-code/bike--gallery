@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Susee Bike Gallery: premium bike exhibitions, custom builds, and a modern gallery experience."
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark" />
+    <title>Susee Bike Gallery</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- OpenGraph (lightweight) -->
+    <meta property="og:title" content="Susee Bike Gallery" />
+    <meta
+      property="og:description"
+      content="Where machines tell their story—exhibitions, collections, and custom builds."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- GSAP + plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <!-- Lenis smooth scrolling -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Preloader -->
+    <div class="preloader" role="status" aria-live="polite" aria-label="Loading">
+      <div class="preloader__card">
+        <div class="preloader__logo" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <div class="preloader__text">
+          <span id="preloaderPercent" class="preloader__percent">0%</span>
+          <span class="preloader__label">Calibrating gallery</span>
+        </div>
+        <div class="preloader__bar" aria-hidden="true">
+          <div class="preloader__barFill" id="preloaderBarFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cursor glow (optional, desktop-only) -->
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__glow"></div>
+      <div class="cursor__dot"></div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="nav">
+      <div class="nav__inner container">
+        <a href="#hero" class="brand" aria-label="Susee Bike Gallery home">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Susee Bike Gallery</span>
+        </a>
+
+        <nav class="nav__links" aria-label="Primary navigation">
+          <a class="nav__link" href="#collection">Collection</a>
+          <a class="nav__link" href="#gallery">Gallery</a>
+          <a class="nav__link" href="#events">Events</a>
+          <a class="nav__link" href="#tickets">Tickets</a>
+          <a class="nav__link" href="#features">Startup Features</a>
+          <a class="nav__link" href="#testimonials">Testimonials</a>
+          <a class="nav__link" href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav__actions">
+          <button type="button" class="btn btn--ghost btn--small js-theme-toggle" aria-label="Toggle light/dark mode">
+            <span class="theme-icon">☾</span>
+          </button>
+          <button type="button" class="btn btn--ghost btn--small js-book" data-topic="book">
+            Book a Visit
+          </button>
+          <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile drawer -->
+      <div class="navDrawer" aria-hidden="true">
+        <div class="navDrawer__panel">
+          <div class="navDrawer__top">
+            <div class="navDrawer__title">Susee Bike Gallery</div>
+            <button class="navDrawer__close" type="button" aria-label="Close menu">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          <div class="navDrawer__links">
+            <a class="navDrawer__link" href="#collection">Collection</a>
+            <a class="navDrawer__link" href="#gallery">Gallery</a>
+            <a class="navDrawer__link" href="#events">Events</a>
+            <a class="navDrawer__link" href="#tickets">Tickets</a>
+            <a class="navDrawer__link" href="#features">Startup Features</a>
+            <a class="navDrawer__link" href="#testimonials">Testimonials</a>
+            <a class="navDrawer__link" href="#contact">Contact</a>
+          </div>
+          <div class="navDrawer__cta">
+            <button type="button" class="btn btn--accent js-book" data-topic="book">
+              Book a Visit
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section id="hero" class="hero">
+        <div class="hero__media" aria-hidden="true">
+          <img
+            class="hero__bg"
+            alt="Susee Bike Gallery Hero: High-end custom motorbike"
+            loading="eager"
+            decoding="async"
+            src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=2400&q=85"
+          />
+          <div class="hero__vignette"></div>
+          <div class="hero__scanlines"></div>
+        </div>
+
+        <div class="hero__overlay"></div>
+
+        <div class="container hero__content">
+          <div class="hero__meta reveal" data-reveal>
+            <span class="pill">Premium Bike Exhibitions</span>
+            <span class="pill pill--muted">Custom Builds • Live Shows</span>
+          </div>
+
+          <h1 class="hero__title reveal" data-reveal data-hero-title>
+            Susee Bike Gallery
+          </h1>
+          <p class="hero__subtitle reveal" data-reveal>
+            Where Machines Tell Their Story
+          </p>
+
+          <div class="hero__cta reveal" data-reveal>
+            <a href="#collection" class="btn btn--accent js-track">Explore Collection</a>
+            <a href="#gallery" class="btn btn--ghost js-track">Visit Gallery</a>
+          </div>
+
+          <div class="hero__stats reveal" data-reveal>
+            <div class="stat">
+              <div class="stat__value" data-count="120">0</div>
+              <div class="stat__label">Curated builds</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value" data-count="48">0</div>
+              <div class="stat__label">Monthly exhibits</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value" data-count="24">0</div>
+              <div class="stat__label">Cities in rotation</div>
+            </div>
+          </div>
+
+          <div class="scrollHint" aria-hidden="true">
+            <div class="scrollHint__line"></div>
+            <div class="scrollHint__text">Scroll</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="section section--tight">
+        <div class="container">
+          <div class="sectionHead reveal" data-reveal>
+            <h2 class="sectionHead__title">A Gallery Built Like a Product</h2>
+            <p class="sectionHead__sub">
+              A premium experience for bike culture—built to showcase craftsmanship, drive demand, and scale into a real
+              business.
+            </p>
+          </div>
+
+          <div class="aboutGrid">
+            <div class="aboutGrid__media reveal" data-reveal>
+              <figure class="frame">
+                <img
+                  src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=1400&q=80"
+                  alt="A premium custom motorbike studio moment"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="frame__cap">Precision. Power. Intentional.</figcaption>
+              </figure>
+            </div>
+
+            <div class="aboutGrid__content reveal" data-reveal>
+              <div class="copyLead">
+                Susee started as a passion for frames, finishes, and the quiet engineering behind every ride.
+              </div>
+              <div class="copyBody">
+                We believe every machine has a story worth presenting. Our gallery blends cinematic visuals, curated
+                collections, and events that turn collectors into a community.
+              </div>
+              <div class="aboutBullets">
+                <div class="aboutBullet">
+                  <span class="aboutBullet__icon" aria-hidden="true"></span>
+                  <div class="aboutBullet__text">Curated drops + spotlight builds</div>
+                </div>
+                <div class="aboutBullet">
+                  <span class="aboutBullet__icon" aria-hidden="true"></span>
+                  <div class="aboutBullet__text">Boutique experiences, scaled like a startup</div>
+                </div>
+                <div class="aboutBullet">
+                  <span class="aboutBullet__icon" aria-hidden="true"></span>
+                  <div class="aboutBullet__text">Sales-ready gallery flows for sellers and partners</div>
+                </div>
+              </div>
+              <div class="aboutActions">
+                <a href="#features" class="btn btn--accent js-track">See How We Scale</a>
+                <a href="#contact" class="btn btn--ghost js-track">Talk to Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Collection -->
+      <section id="collection" class="section">
+        <div class="container">
+          <div class="sectionHead reveal" data-reveal>
+            <h2 class="sectionHead__title">Featured Collection</h2>
+            <p class="sectionHead__sub">
+              Hover for metallic glow. Scroll to drift through curated builds.
+            </p>
+          </div>
+
+          <div class="collectionWrap" data-collection>
+            <div class="collectionSticky">
+              <div class="collectionHeader">
+                <div class="collectionHeader__left">
+                  <div class="labelRow">
+                    <span class="labelRow__dot"></span>
+                    <span class="labelRow__text">Curated Highlights</span>
+                  </div>
+                </div>
+                <div class="collectionHeader__right">
+                  <div class="hint">Tip: Scroll to move horizontally</div>
+                </div>
+              </div>
+
+              <div class="collectionScroll" tabindex="0" aria-label="Featured bike collection">
+                <div class="collectionTrack">
+                  <!-- Cards (static data for a clean demo) -->
+                  <article class="bikeCard" data-bike-card data-gt650-topic="caferacer">
+                    <div class="bikeCard__media">
+                      <img
+                        src="./modern_cafe_racer_hero_1775466511042.png"
+                        alt="Susee featured bike: modern cafe racer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="bikeCard__overlay"></div>
+                    </div>
+                    <div class="bikeCard__body">
+                      <div class="bikeCard__top">
+                        <h3 class="bikeCard__title">Apex Racer 01</h3>
+                        <span class="bikeCard__year">2025</span>
+                      </div>
+                      <div class="bikeCard__specs">
+                        <div class="spec"><span class="spec__k">Engine</span><span class="spec__v">650cc Twin</span></div>
+                        <div class="spec"><span class="spec__k">Frame</span><span class="spec__v">Double Cradle</span></div>
+                        <div class="spec"><span class="spec__k">Style</span><span class="spec__v">Modern Vintage</span></div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="bikeCard" data-bike-card data-gt650-topic="electric">
+                    <div class="bikeCard__media">
+                      <img
+                        src="./electric_superbike_hero_1775466555867.png"
+                        alt="Susee featured bike: electric superbike"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="bikeCard__overlay"></div>
+                    </div>
+                    <div class="bikeCard__body">
+                      <div class="bikeCard__top">
+                        <h3 class="bikeCard__title">Volt Super 02</h3>
+                        <span class="bikeCard__year">2026</span>
+                      </div>
+                      <div class="bikeCard__specs">
+                        <div class="spec"><span class="spec__k">Power</span><span class="spec__v">150kW Electric</span></div>
+                        <div class="spec"><span class="spec__k">Range</span><span class="spec__v">250km</span></div>
+                        <div class="spec"><span class="spec__k">Tech</span><span class="spec__v">Flux Core</span></div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="bikeCard" data-bike-card data-gt650-topic="adventure">
+                    <div class="bikeCard__media">
+                      <img
+                        src="./adventure_tourer_hero_1775466602201.png"
+                        alt="Susee featured bike: adventure tourer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="bikeCard__overlay"></div>
+                    </div>
+                    <div class="bikeCard__body">
+                      <div class="bikeCard__top">
+                        <h3 class="bikeCard__title">Terra Explore 03</h3>
+                        <span class="bikeCard__year">2025</span>
+                      </div>
+                      <div class="bikeCard__specs">
+                        <div class="spec"><span class="spec__k">Engine</span><span class="spec__v">1100cc ADV</span></div>
+                        <div class="spec"><span class="spec__k">Tires</span><span class="spec__v">All-Terrain</span></div>
+                        <div class="spec"><span class="spec__k">Ready</span><span class="spec__v">Expedition</span></div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="bikeCard" data-bike-card data-gt650-topic="cruiser">
+                    <div class="bikeCard__media">
+                      <img
+                        src="./premium_cruiser_hero_1775466650835.png"
+                        alt="Susee featured bike: premium cruiser"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="bikeCard__overlay"></div>
+                    </div>
+                    <div class="bikeCard__body">
+                      <div class="bikeCard__top">
+                        <h3 class="bikeCard__title">Noir Cruiser 04</h3>
+                        <span class="bikeCard__year">2026</span>
+                      </div>
+                      <div class="bikeCard__specs">
+                        <div class="spec"><span class="spec__k">Engine</span><span class="spec__v">1200cc V-Twin</span></div>
+                        <div class="spec"><span class="spec__k">Finish</span><span class="spec__v">Satin Black</span></div>
+                        <div class="spec"><span class="spec__k">Vibe</span><span class="spec__v">Low & Mean</span></div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="bikeCard" data-bike-card data-gt650-topic="heritage">
+                    <div class="bikeCard__media">
+                      <img
+                        src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80"
+                        alt="Susee featured bike: heritage twin"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="bikeCard__overlay"></div>
+                    </div>
+                    <div class="bikeCard__body">
+                      <div class="bikeCard__top">
+                        <h3 class="bikeCard__title">Heritage Twin 05</h3>
+                        <span class="bikeCard__year">2024</span>
+                      </div>
+                      <div class="bikeCard__specs">
+                        <div class="spec"><span class="spec__k">Engine</span><span class="spec__v">650cc Twin</span></div>
+                        <div class="spec"><span class="spec__k">Finish</span><span class="spec__v">Chrome</span></div>
+                        <div class="spec"><span class="spec__k">Style</span><span class="spec__v">Classic</span></div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="bikeCard" data-bike-card data-gt650-topic="track">
+                    <div class="bikeCard__media">
+                      <img
+                        src="https://images.unsplash.com/photo-1444491741275-3747c53c99b4?auto=format&fit=crop&w=1200&q=80"
+                        alt="Susee featured bike: venom track racer"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="bikeCard__overlay"></div>
+                    </div>
+                    <div class="bikeCard__body">
+                      <div class="bikeCard__top">
+                        <h3 class="bikeCard__title">Venom Track 06</h3>
+                        <span class="bikeCard__year">2025</span>
+                      </div>
+                      <div class="bikeCard__specs">
+                        <div class="spec"><span class="spec__k">Engine</span><span class="spec__v">1000cc Race</span></div>
+                        <div class="spec"><span class="spec__k">Brakes</span><span class="spec__v">Brembo</span></div>
+                        <div class="spec"><span class="spec__k">Style</span><span class="spec__v">Track Ready</span></div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="bikeCard" data-bike-card data-gt650-topic="sport">
+                    <div class="bikeCard__media">
+                      <img
+                        src="https://images.unsplash.com/photo-1614165933394-a62174313f88?auto=format&fit=crop&w=1200&q=80"
+                        alt="Susee featured bike: astra sport"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="bikeCard__overlay"></div>
+                    </div>
+                    <div class="bikeCard__body">
+                      <div class="bikeCard__top">
+                        <h3 class="bikeCard__title">Astra Sport 07</h3>
+                        <span class="bikeCard__year">2025</span>
+                      </div>
+                      <div class="bikeCard__specs">
+                        <div class="spec"><span class="spec__k">Engine</span><span class="spec__v">600cc Super</span></div>
+                        <div class="spec"><span class="spec__k">Body</span><span class="spec__v">Aero Carbon</span></div>
+                        <div class="spec"><span class="spec__k">Style</span><span class="spec__v">Performance</span></div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="bikeCard" data-bike-card data-gt650-topic="urban">
+                    <div class="bikeCard__media">
+                      <img
+                        src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=1200&q=80"
+                        alt="Susee featured bike: urban stealth"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="bikeCard__overlay"></div>
+                    </div>
+                    <div class="bikeCard__body">
+                      <div class="bikeCard__top">
+                        <h3 class="bikeCard__title">Urban Stealth 08</h3>
+                        <span class="bikeCard__year">2026</span>
+                      </div>
+                      <div class="bikeCard__specs">
+                        <div class="spec"><span class="spec__k">Engine</span><span class="spec__v">400cc Single</span></div>
+                        <div class="spec"><span class="spec__k">Finish</span><span class="spec__v">Matte Gray</span></div>
+                        <div class="spec"><span class="spec__k">Style</span><span class="spec__v">City Gear</span></div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="bikeCard" data-bike-card data-gt650-topic="hybrid">
+                    <div class="bikeCard__media">
+                      <img
+                        src="https://images.unsplash.com/photo-1568772584102-f38b146430fc?auto=format&fit=crop&w=1200&q=80"
+                        alt="Susee featured bike: hybrid charge"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="bikeCard__overlay"></div>
+                    </div>
+                    <div class="bikeCard__body">
+                      <div class="bikeCard__top">
+                        <h3 class="bikeCard__title">Hybrid Charge 09</h3>
+                        <span class="bikeCard__year">2024</span>
+                      </div>
+                      <div class="bikeCard__specs">
+                        <div class="spec"><span class="spec__k">Engine</span><span class="spec__v">450cc Parallel</span></div>
+                        <div class="spec"><span class="spec__k">Boost</span><span class="spec__v">Electric</span></div>
+                        <div class="spec"><span class="spec__k">Style</span><span class="spec__v">Hybrid Power</span></div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="bikeCard" data-bike-card data-gt650-topic="commuter">
+                    <div class="bikeCard__media">
+                      <img
+                        src="https://images.unsplash.com/photo-1449491069639-650f9689452d?auto=format&fit=crop&w=1200&q=80"
+                        alt="Susee featured bike: daily driver commuter"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div class="bikeCard__overlay"></div>
+                    </div>
+                    <div class="bikeCard__body">
+                      <div class="bikeCard__top">
+                        <h3 class="bikeCard__title">Daily Driver 10</h3>
+                        <span class="bikeCard__year">2025</span>
+                      </div>
+                      <div class="bikeCard__specs">
+                        <div class="spec"><span class="spec__k">Engine</span><span class="spec__v">250cc Single</span></div>
+                        <div class="spec"><span class="spec__k">Economy</span><span class="spec__v">High</span></div>
+                        <div class="spec"><span class="spec__k">Style</span><span class="spec__v">Practical</span></div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Immersive Gallery -->
+      <section id="gallery" class="section section--dark">
+        <div class="container">
+          <div class="sectionHead reveal" data-reveal>
+            <h2 class="sectionHead__title">Immersive Gallery</h2>
+            <p class="sectionHead__sub">
+              Tap any frame to open a cinematic fullscreen lightbox.
+            </p>
+          </div>
+
+          <div class="masonry reveal" data-reveal>
+            <button class="galleryItem" type="button" data-lightbox data-img="0" data-gt650-topic="moto-1">
+              <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Heritage" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="1" data-gt650-topic="moto-2">
+              <img src="https://images.unsplash.com/photo-1444491741275-3747c53c99b4?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Dirt Explorer" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="2" data-gt650-topic="moto-3">
+              <img src="https://images.unsplash.com/photo-1614165933394-a62174313f88?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Aero Sport" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="3" data-gt650-topic="moto-4">
+              <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Custom Racer" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="4" data-gt650-topic="moto-5">
+              <img src="https://images.unsplash.com/photo-1568772584102-f38b146430fc?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Urban Night" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="5" data-gt650-topic="moto-6">
+              <img src="https://images.unsplash.com/photo-1449491069639-650f9689452d?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Classic Shadow" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="6" data-gt650-topic="moto-7">
+              <img src="https://images.unsplash.com/photo-1531327431456-837da4b1d562?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Ti Detail" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="7" data-gt650-topic="moto-8">
+              <img src="https://images.unsplash.com/photo-1502744691474-9ae2190b6d4b?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Pure Power" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="8" data-gt650-topic="moto-9">
+              <img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Stealth Mode" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="9" data-gt650-topic="moto-10">
+              <img src="https://images.unsplash.com/photo-1572533529368-7c87c7b80a5f?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: City Glow" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="10" data-gt650-topic="moto-11">
+              <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Chrome Detail" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="11" data-gt650-topic="moto-12">
+              <img src="https://images.unsplash.com/photo-1598209279122-8541213a0387?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Red Pulse" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="12" data-gt650-topic="moto-13">
+              <img src="https://images.unsplash.com/photo-1471440671318-55da037fc8dc?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Vintage Cafe" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="13" data-gt650-topic="moto-14">
+              <img src="https://images.unsplash.com/photo-1552306062-29a5560e1c31?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Pure Speed" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="14" data-gt650-topic="moto-15">
+              <img src="https://images.unsplash.com/photo-1620939512923-d973fed969f9?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Modern Edge" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="15" data-gt650-topic="moto-16">
+              <img src="https://images.unsplash.com/photo-1449491069639-650f9689452d?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Legacy" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="16" data-gt650-topic="moto-17">
+              <img src="https://images.unsplash.com/photo-1547547141-86c388277258?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Sport Line" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="17" data-gt650-topic="moto-18">
+              <img src="https://images.unsplash.com/photo-1622185135503-22444ca70ff4?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Urban Grit" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="18" data-gt650-topic="moto-19">
+              <img src="https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Chrome Flare" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="19" data-gt650-topic="moto-20">
+              <img src="https://images.unsplash.com/photo-1594738541662-793467c61f88?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Dark Runner" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="20" data-gt650-topic="moto-21">
+              <img src="https://images.unsplash.com/photo-1542332606-b6d29da6843b?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Racing Soul" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="21" data-gt650-topic="moto-22">
+              <img src="https://images.unsplash.com/photo-1444491741275-3747c53c99b4?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Dirt King" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="22" data-gt650-topic="moto-23">
+              <img src="https://images.unsplash.com/photo-1614165933394-a62174313f88?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Aero Flow" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="23" data-gt650-topic="moto-24">
+              <img src="https://images.unsplash.com/photo-1471440671318-55da037fc8dc?auto=format&fit=crop&w=800&q=80" alt="Susee Gallery: Vintage Pride" loading="lazy" decoding="async"/>
+            </button>
+
+            <!-- Race bikes (topic-wise) -->
+            <button class="galleryItem" type="button" data-lightbox data-img="16" data-gt650-topic="race">
+              <img src="https://source.unsplash.com/1200x900/?race%20bike,bicycle" alt="Race bike image 1" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="17" data-gt650-topic="race">
+              <img src="https://source.unsplash.com/1200x900/?cycling,racing,bicycle" alt="Race bike image 2" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="18" data-gt650-topic="race">
+              <img src="https://source.unsplash.com/1200x900/?time%20trial,bicycle" alt="Race bike image 3" loading="lazy" decoding="async"/>
+            </button>
+            <button class="galleryItem" type="button" data-lightbox data-img="19" data-gt650-topic="race">
+              <img src="https://source.unsplash.com/1200x900/?track%20cycling,bicycle" alt="Race bike image 4" loading="lazy" decoding="async"/>
+            </button>
+          </div>
+
+          <div class="galleryFoot reveal" data-reveal>
+            <div class="galleryFoot__text">
+              Build your next chapter with a consultation—frames, finishes, and fit engineered for your riding story.
+            </div>
+            <a href="#contact" class="btn btn--accent js-track">Request a Private Viewing</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Events -->
+      <section id="events" class="section">
+        <div class="container">
+          <div class="sectionHead reveal" data-reveal">
+            <h2 class="sectionHead__title">Events & Experiences</h2>
+            <p class="sectionHead__sub">
+              Exhibitions, custom build sessions, live shows—curated like a product launch.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <article class="tCard reveal" data-reveal>
+              <div class="tCard__date">May 18</div>
+              <div class="tCard__title">Carbon Night Exhibition</div>
+              <div class="tCard__desc">
+                Cinematic lighting, guided storytelling, and hands-on inspection of high-modulus frames.
+              </div>
+              <div class="tCard__tags">
+                <span class="tag">Curation</span><span class="tag">Studio Tour</span><span class="tag">Q&A</span>
+              </div>
+              <div class="tCard__actions">
+                <button
+                  class="btn btn--accent js-ticketBtn"
+                  type="button"
+                  data-event="Carbon Night Exhibition"
+                >
+                  Get Tickets
+                </button>
+              </div>
+            </article>
+
+            <article class="tCard reveal" data-reveal>
+              <div class="tCard__date">Jun 07</div>
+              <div class="tCard__title">Custom Build Workshop</div>
+              <div class="tCard__desc">
+                Choose your geometry, finish, and components—then watch the build plan come to life.
+              </div>
+              <div class="tCard__tags">
+                <span class="tag">Geometry</span><span class="tag">Finish Lab</span><span class="tag">Pro Fit</span>
+              </div>
+              <div class="tCard__actions">
+                <button
+                  class="btn btn--ghost js-ticketBtn"
+                  type="button"
+                  data-event="Custom Build Workshop"
+                >
+                  Get Tickets
+                </button>
+              </div>
+            </article>
+
+            <article class="tCard reveal" data-reveal>
+              <div class="tCard__date">Jul 22</div>
+              <div class="tCard__title">Live Show: Volt & Noir</div>
+              <div class="tCard__desc">
+                A high-energy showcase of electric torque and stealth engineering—plus test-ride sessions.
+              </div>
+              <div class="tCard__tags">
+                <span class="tag">Live</span><span class="tag">Test Ride</span><span class="tag">Community</span>
+              </div>
+              <div class="tCard__actions">
+                <button
+                  class="btn btn--accent js-ticketBtn"
+                  type="button"
+                  data-event="Live Show: Volt & Noir"
+                >
+                  Get Tickets
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tickets -->
+      <section id="tickets" class="section section--tight section--dark">
+        <div class="container">
+          <div class="sectionHead reveal" data-reveal>
+            <h2 class="sectionHead__title">Tickets & Private Access</h2>
+            <p class="sectionHead__sub">
+              Reserve your spot for exhibitions, build workshops, and live showcases. We’ll confirm by email.
+            </p>
+          </div>
+
+          <div class="ticketsGrid">
+            <div class="ticketInfo reveal" data-reveal>
+              <div class="ticketInfo__title">Susee Studio</div>
+              <div class="ticketInfo__line">
+                <span class="ticketInfo__k">Location</span>
+                <span class="ticketInfo__v">Tiruvallur 602026, Tamil Nadu</span>
+              </div>
+              <div class="ticketInfo__line">
+                <span class="ticketInfo__k">Phone</span>
+                <a class="ticketInfo__v ticketInfo__tel" href="tel:+919894430426">9894430426</a>
+              </div>
+
+              <div class="ticketInfo__chips">
+                <span class="ticketChip">Walk-ins welcome (limited)</span>
+                <span class="ticketChip">ID required for entry</span>
+                <span class="ticketChip">Premium seating</span>
+              </div>
+
+              <a href="#contact" class="btn btn--ghost js-track ticketInfo__cta">Ask for a callback</a>
+            </div>
+
+            <form class="ticketForm reveal" data-reveal id="ticketForm">
+              <div class="formHead">
+                <div class="formHead__kicker">Ticket booking</div>
+                <div class="formHead__title">Get Tickets</div>
+              </div>
+
+              <label class="field">
+                <span class="field__label">Name</span>
+                <input class="field__input" name="name" type="text" autocomplete="name" required />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Email</span>
+                <input class="field__input" name="email" type="email" autocomplete="email" required />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Phone</span>
+                <input
+                  class="field__input"
+                  name="phone"
+                  type="tel"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Event</span>
+                <select class="field__input" name="event" required>
+                  <option value="" selected disabled>Select event</option>
+                  <option value="Carbon Night Exhibition" style="color: black;">Carbon Night Exhibition</option>
+                  <option value="Custom Build Workshop" style="color: black;">Custom Build Workshop</option>
+                  <option value="Live Show: Volt & Noir" style="color: black;">Live Show: Volt & Noir</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field__label">Tickets</span>
+                <input
+                  class="field__input"
+                  name="quantity"
+                  type="number"
+                  min="1"
+                  max="8"
+                  step="1"
+                  value="2"
+                  required
+                />
+              </label>
+
+              <div class="formActions">
+                <button class="btn btn--accent" type="submit">Get Tickets</button>
+                <div class="formNote">By submitting, we’ll contact you to confirm availability and time.</div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Startup Features -->
+      <section id="features" class="section section--dark">
+        <div class="container">
+          <div class="sectionHead reveal" data-reveal>
+            <h2 class="sectionHead__title">Startup Features</h2>
+            <p class="sectionHead__sub">
+              Built for business: book visits, sell bikes, and partner with us.
+            </p>
+          </div>
+
+          <div class="featureGrid">
+            <div class="featureCard reveal" data-reveal>
+              <div class="featureCard__media">
+                <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80" alt="Gallery Interior" />
+              </div>
+              <div class="featureCard__title">Book a Visit</div>
+              <div class="featureCard__desc">
+                Reserve a private session. We’ll tailor the experience to your taste and schedule.
+              </div>
+              <button class="btn btn--accent js-featureBtn" type="button" data-topic="book">
+                Book a Visit
+              </button>
+            </div>
+
+            <div class="featureCard reveal" data-reveal>
+              <div class="featureCard__media">
+                <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=600&q=80" alt="Bike Listing" />
+              </div>
+              <div class="featureCard__title">Sell Your Bike</div>
+              <div class="featureCard__desc">
+                Get evaluated and presented with premium listing visuals and sales-ready storytelling.
+              </div>
+              <button class="btn btn--ghost js-featureBtn" type="button" data-topic="sell">
+                Sell Your Bike
+              </button>
+            </div>
+
+            <div class="featureCard reveal" data-reveal>
+              <div class="featureCard__media">
+                <img src="https://images.unsplash.com/photo-1502744691474-9ae2190b6d4b?auto=format&fit=crop&w=600&q=80" alt="Partnership" />
+              </div>
+              <div class="featureCard__title">Partner With Us</div>
+              <div class="featureCard__desc">
+                Manufacturers, studios, brands. Create launches and exhibitions together.
+              </div>
+              <button class="btn btn--ghost js-featureBtn" type="button" data-topic="partner">
+                Partner With Us
+              </button>
+            </div>
+          </div>
+
+          <div class="splitCta reveal" data-reveal>
+            <div class="splitCta__copy">
+              <div class="splitCta__kicker">Designed to convert</div>
+              <div class="splitCta__title">Luxury feel. Startup speed.</div>
+              <div class="splitCta__body">
+                Clear calls to action, premium motion, fast performance, and a scalable content structure for growth.
+              </div>
+            </div>
+            <div class="splitCta__actions">
+              <a href="#collection" class="btn btn--accent js-track">Explore Builds</a>
+              <a href="#contact" class="btn btn--ghost js-track">Get a Consultation</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section id="testimonials" class="section">
+        <div class="container">
+          <div class="sectionHead reveal" data-reveal>
+            <h2 class="sectionHead__title">Testimonials</h2>
+            <p class="sectionHead__sub">
+              Premium experiences should feel effortless—and leave a lasting impression.
+            </p>
+          </div>
+
+          <div class="testi">
+            <div class="testi__controls">
+              <button class="iconBtn" type="button" aria-label="Previous testimonial" id="testiPrev">
+                <span aria-hidden="true">←</span>
+              </button>
+              <div class="testi__progress">
+                <div class="testi__progressFill" id="testiProgress"></div>
+              </div>
+              <button class="iconBtn" type="button" aria-label="Next testimonial" id="testiNext">
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="testi__stage" aria-live="polite">
+              <div class="testiTrack" id="testiTrack">
+                <figure class="quote quote--active">
+                  <div class="quote__meta">
+                    <img class="quote__avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" />
+                    <figcaption>— Mara K., Collector</figcaption>
+                  </div>
+                  <blockquote>
+                    “It felt like an Apple product launch—every frame had intention. The experience converted me instantly.”
+                  </blockquote>
+                </figure>
+
+                <figure class="quote">
+                  <div class="quote__meta">
+                    <img class="quote__avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" />
+                    <figcaption>— Devlin S., Designer</figcaption>
+                  </div>
+                  <blockquote>
+                    “The gallery doesn’t just display bikes. It tells the story of why each build matters.”
+                  </blockquote>
+                </figure>
+
+                <figure class="quote">
+                  <div class="quote__meta">
+                    <img class="quote__avatar" src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" />
+                    <figcaption>— Aisha R., Seller</figcaption>
+                  </div>
+                  <blockquote>
+                    “Smooth, premium, and surprisingly fast. Selling felt like a boutique listing, not a marketplace.”
+                  </blockquote>
+                </figure>
+
+                <figure class="quote">
+                  <div class="quote__meta">
+                    <img class="quote__avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&h=100&q=80" alt="Avatar" />
+                    <figcaption>— Jordan P., Partner</figcaption>
+                  </div>
+                  <blockquote>
+                    “The event format is exactly right—cinematic visuals, real engineering, and community energy.”
+                  </blockquote>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section section--tight">
+        <div class="container">
+          <div class="contactGrid">
+            <div class="contactCopy reveal" data-reveal>
+              <h2 class="contactTitle">Get in Touch</h2>
+              <p class="contactSub">
+                Tell us what you’re building—or what you want to discover. We respond quickly and professionally.
+              </p>
+              <div class="contactHighlights">
+                <div class="ch">
+                  <div class="ch__k">Average reply</div>
+                  <div class="ch__v">Under 24 hours</div>
+                </div>
+                <div class="ch">
+                  <div class="ch__k">Preferred</div>
+                  <div class="ch__v">Email & private visits</div>
+                </div>
+                <div class="ch">
+                  <div class="ch__k">Coverage</div>
+                  <div class="ch__v">Exhibitions in rotation</div>
+                </div>
+                <div class="ch">
+                  <div class="ch__k">Location</div>
+                  <div class="ch__v">Tiruvallur 602026, Tamil Nadu</div>
+                </div>
+                <div class="ch">
+                  <div class="ch__k">Call</div>
+                  <div class="ch__v">
+                    <a href="tel:+919894430426" style="color: rgba(255, 255, 255, 0.92)">9894430426</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="socialRow">
+                <a class="social" href="#" aria-label="Instagram">
+                  <span aria-hidden="true">⌁</span><span>Instagram</span>
+                </a>
+                <a class="social" href="#" aria-label="X / Twitter">
+                  <span aria-hidden="true">𝕏</span><span>X</span>
+                </a>
+                <a class="social" href="#" aria-label="YouTube">
+                  <span aria-hidden="true">▶</span><span>YouTube</span>
+                </a>
+                <a class="social" href="tel:+919894430426" aria-label="Call Susee Bike Gallery">
+                  <span aria-hidden="true">⌁</span><span>Call</span>
+                </a>
+              </div>
+            </div>
+
+            <form class="contactForm reveal" data-reveal id="contactForm">
+              <div class="formHead">
+                <div class="formHead__kicker">Startup-ready onboarding</div>
+                <div class="formHead__title">Book, Sell, or Partner</div>
+              </div>
+
+              <label class="field">
+                <span class="field__label">Name</span>
+                <input class="field__input" name="name" type="text" autocomplete="name" required />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Email</span>
+                <input
+                  class="field__input"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Message</span>
+                <textarea
+                  class="field__input field__textarea"
+                  name="message"
+                  rows="6"
+                  required
+                ></textarea>
+              </label>
+
+              <div class="formActions">
+                <button class="btn btn--accent" type="submit">Get in Touch</button>
+                <div class="formNote">By submitting, you agree to be contacted about Susee Bike Gallery.</div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container footer__inner">
+          <div class="footer__left">
+            <div class="footerBrand">
+              <span class="footerBrand__mark" aria-hidden="true"></span>
+              <span class="footerBrand__name">Susee Bike Gallery</span>
+            </div>
+            <div class="footer__copy">
+              Luxury experiences for riders, collectors, and builders.
+              <br />
+              Tiruvallur 602026, Tamil Nadu • <a href="tel:+919894430426" style="color: rgba(255, 255, 255, 0.72)">9894430426</a>
+            </div>
+          </div>
+
+          <div class="footer__cols">
+            <div class="footerCol">
+              <div class="footerCol__title">Explore</div>
+              <a href="#collection" class="footerLink">Collection</a>
+              <a href="#gallery" class="footerLink">Gallery</a>
+              <a href="#events" class="footerLink">Events</a>
+              <a href="#tickets" class="footerLink">Tickets</a>
+            </div>
+            <div class="footerCol">
+              <div class="footerCol__title">Business</div>
+              <a href="#features" class="footerLink">Book a Visit</a>
+              <a href="#features" class="footerLink">Sell Your Bike</a>
+              <a href="#features" class="footerLink">Partner With Us</a>
+            </div>
+            <div class="footerCol">
+              <div class="footerCol__title">Contact</div>
+              <a href="#contact" class="footerLink">Get in Touch</a>
+              <a href="tel:+919894430426" class="footerLink">Call 9894430426</a>
+              <a href="#" class="footerLink">Privacy</a>
+              <a href="#" class="footerLink">Terms</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <div class="container footer__bottomInner">
+            <span>© <span id="year"></span> Susee Bike Gallery. All rights reserved.</span>
+            <span class="muted">Built with GSAP + Lenis for premium motion.</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <div class="lightbox__backdrop" data-close></div>
+      <div class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <button class="lightbox__close" type="button" aria-label="Close viewer" data-close>
+          ×
+        </button>
+        <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous image" data-nav="prev">
+          ←
+        </button>
+        <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next image" data-nav="next">
+          →
+        </button>
+        <div class="lightbox__media">
+          <img id="lightboxImg" alt="" src="" loading="eager" decoding="async" />
+        </div>
+        <div class="lightbox__caption" id="lightboxCaption">Gallery</div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true">
+      <div class="toast__inner">
+        <div class="toast__icon" aria-hidden="true"></div>
+        <div class="toast__text" id="toastText">Message sent</div>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
+
